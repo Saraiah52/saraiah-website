@@ -10,10 +10,12 @@ Repository layout (relative to this project directory):
 - `CMS-SETUP.md` — CMS variables, publishing, and security notes.
 
 Cloudflare Pages build settings:
+- Initial Production branch: `cloudflare-pages-migration` (for the first protected test only)
 - Root directory: `saraiah-github-ready`
 - Build command: `exit 0`
 - Build output directory: `public`
-- Production branch: `main`
+
+After the migration has been tested and merged, switch the Cloudflare Production branch to `main` and set Production `CMS_GITHUB_BRANCH=main`.
 
 Never commit passwords, API tokens, private personal information, or other secrets. Keep credentials in Cloudflare environment variables and secrets.
 
