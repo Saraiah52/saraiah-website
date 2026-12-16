@@ -14,7 +14,6 @@ function validPath(path) {
   return path === "js/reviews-data.js" ||
     path === "js/tbr-data.js" ||
     path === "js/favourites-data.js" ||
-    path === "js/reading-data.js" ||
     path === "js/site-data.js" ||
     /^reviews\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path);
 }
