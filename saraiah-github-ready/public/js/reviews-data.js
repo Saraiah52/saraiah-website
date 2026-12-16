@@ -45,7 +45,7 @@ const REVIEWS = [
     "cover": "assets/covers/uploads/5e03cfa68b60c66be4a587f06c00b5bc3daf93aa4b8034dc54ba2df0e94a8660.png",
     "excerpt": "Six friends go to a private island, where buried secrets, betrayal and an unseen killer create a gripping, twist-filled thriller.",
     "body": "Six friends with a shared secret past are slowly picked off one by one from a private island. This Is Where We Die is a fast paced, thrilling and compelling book with high stakes and edge-of-seat scenes. The gripping and captivating storyline will make you want more and is a 5 out of 5 from me.\n\nLast year, Sadie and seven of her friends went on a ski holiday. Only six of them returned. Thankfully, details were hushed up by Sadie’s wealthy parents and their connections. A year later, they go to a private island for graduation weekend with their classmates coming a couple days afterwards. But when no boats arrive, and the friends are slowly picked off one by one by an unseen killer, no one is safe. And no one can be trusted.\n\nI found the book thrilling and exciting, being among my favourites. Perhaps a little gory, but can be easily overlooked by the engaging dialogue and scenes. A well written, well thought out book. It is interesting while also exceeding creative expectations. There are twists you could never see coming and turns that will catch you by surprise.\n\nThis Is Where We Die is a must-read for all YA thriller lovers everywhere. If you are looking for a book that combines betrayal and secrets with loyalty and friendship, this is the book for you!",
-    "favouriteCharacter": "",
-    "favouriteCharacterNote": ""
+    "favouriteCharacter": "Sadie",
+    "favouriteCharacterNote": "I really liked how Sadie was always so refined and tried so hard to calm everyone down in hard situations. She was very intelligent and considered all outcomes when making decisions and was always careful of consequences."
   }
 ];

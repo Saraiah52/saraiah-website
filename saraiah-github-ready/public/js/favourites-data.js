@@ -1,2 +1,2 @@
-/* Managed in the saraiah. website editor */
+/* Exported from saraiah. website editor */
 const FAVOURITES = [];
