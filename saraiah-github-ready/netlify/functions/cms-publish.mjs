@@ -27,7 +27,7 @@ export default async function cmsPublish(request){
   if(!Array.isArray(files)||files.length<1||files.length>30||!Array.isArray(assets)||assets.length>30)return json({error:"The publishing package has an invalid file list."},400);
   const seen=new Set(),treeEntries=[];
   try{
-    const ref=await gh("/repos/"+OWNER+"/"+REPO+"/git/ref/"+encodeURIComponent("heads/"+branch));
+    const ref=await gh("/repos/"+OWNER+"/"+REPO+"/git/ref/heads/"+branch.split("/").map(encodeURIComponent).join("/"));
     const parent=ref.object?.sha;if(!parent)throw new Error("Could not read the target branch.");
     const commit=await gh("/repos/"+OWNER+"/"+REPO+"/git/commits/"+parent);
     const baseTree=commit.tree?.sha;if(!baseTree)throw new Error("Could not read the target branch tree.");
