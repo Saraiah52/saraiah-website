@@ -54,3 +54,8 @@ Only after the preview/test deployment and publishing flow work:
 ## Keep the existing site safe
 
 Do not delete the Netlify project, its environment variables, or its domain configuration during testing. The existing site remains the rollback option until the Cloudflare version is confirmed working.
+
+## Preserve editor changes from the old preview
+
+Before switching to the new Pages address, open the old editor if it is still available and use **Publish & backup → Download backup JSON**. The editor also stores unsent changes in that browser's local storage/IndexedDB. Browser storage belongs to the old site origin and is not automatically copied to the new `pages.dev` address. Keep the backup file safe and import it into the Cloudflare editor after sign-in. Do not clear the old site's browser data until the backup has been checked.
+
