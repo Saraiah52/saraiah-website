@@ -31,6 +31,10 @@ Never put the token or password in this repository, a browser file, or a chat me
 
 After setting the variables, trigger a fresh deployment so Pages Functions can read them.
 
+## Test the GitHub publishing connection
+
+While signed into the editor, open `/api/cms-github-check` on the same Cloudflare site. The private diagnostic reports the GitHub token account, repository access flags, and whether GitHub accepts a harmless test blob upload. The test blob is not attached to a branch and does not change website files. Never share tokens or passwords.
+
 ## Test the editor
 
 - The private editor is at `/admin.html`.
