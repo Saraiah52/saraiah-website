@@ -13,6 +13,8 @@ Create these on the saraiah Netlify site. While testing this branch, apply them 
 
 The repository is currently public. Create the fine-grained token for the Saraiah52 resource owner, select only the `saraiah-website` repository, and grant Contents: Read and write permission only. Never put the token in the browser, in GitHub source files, or in chat.
 
+After changing these environment variables, trigger a fresh deploy of the `feature/secure-cms-publishing` branch so the Functions receive the updated values.
+
 After the preview and publishing flow have been tested and the pull request is merged to `main`, set the Production context values for the same four variables. Use the same private username/password and token, and set CMS_GITHUB_BRANCH to `main`.
 
 ## Open the editor
