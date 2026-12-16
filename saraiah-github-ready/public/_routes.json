@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "include": [
+    "/admin.html",
+    "/api/*"
+  ],
+  "exclude": []
+}
