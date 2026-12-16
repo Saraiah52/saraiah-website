@@ -1,39 +1,38 @@
 # saraiah. CMS publishing setup
 
-This branch adds a protected browser editor with one-click GitHub publishing.
+The browser editor publishes website changes through Cloudflare Pages Functions and the GitHub API.
 
-## Netlify environment variables
+For the complete Cloudflare project setup, see [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).
 
-Create these on the saraiah Netlify site. While testing this branch, apply them to the Deploy Previews context. For variables that support scope selection, choose Functions. If your plan does not offer scope selection, keep the default available scope.
+## Required Cloudflare variables and secrets
 
-- CMS_USERNAME — a username you choose.
-- CMS_PASSWORD — a strong, unique password you choose. Do not reuse an account password.
-- GITHUB_TOKEN — a fine-grained GitHub personal access token, stored as a secret.
-- CMS_GITHUB_BRANCH — `feature/secure-cms-publishing` for this Deploy Preview.
+In the Cloudflare Pages project, open **Settings → Variables and Secrets**. Add these for both Preview and Production:
 
-The repository is currently public. Create the fine-grained token for the Saraiah52 resource owner, select only the `saraiah-website` repository, and grant Contents: Read and write permission only. Never put the token in the browser, in GitHub source files, or in chat.
+- `CMS_USERNAME` — a private editor username.
+- `CMS_PASSWORD` — a strong, unique editor password. Do not reuse another account password.
+- `GITHUB_TOKEN` — a GitHub fine-grained personal access token stored as a secret.
+- `CMS_GITHUB_BRANCH` — use `cloudflare-pages-migration` for Preview and `main` for Production.
 
-After changing these environment variables, trigger a fresh deploy of the `feature/secure-cms-publishing` branch so the Functions receive the updated values.
+The GitHub token should be limited to the `saraiah-website` repository and have only **Contents: Read and write** permission. Never put the token in the browser, in GitHub source files, or in chat.
 
-After the preview and publishing flow have been tested and the pull request is merged to `main`, set the Production context values for the same four variables. Use the same private username/password and token, and set CMS_GITHUB_BRANCH to `main`.
+After changing these variables, trigger a fresh deployment so the Pages Functions receive the updated values.
 
 ## Open the editor
 
-After the Deploy Preview is ready, visit its URL plus `/admin.html`. The browser will display a sign-in prompt. Use the CMS username and password you configured.
+After the deployment is ready, visit the Pages site URL plus `/admin.html`. The browser will display a sign-in prompt. Use the editor username and password configured in Cloudflare.
 
 ## Publish flow
 
 1. Edit reviews, Up Next, or homepage details.
-2. Press Publish changes to website.
-3. Newly uploaded cover images are converted to separate files under `public/assets/covers/uploads/`.
+2. Press **Publish changes to website**.
+3. Newly uploaded cover images are stored as separate files under `public/assets/covers/uploads/`.
 4. The CMS creates one Git commit containing the updated data, cover files, and generated review pages.
-5. Netlify automatically rebuilds that branch's Deploy Preview.
+5. Cloudflare Pages automatically rebuilds the connected branch.
 
 ## Safety
 
-- `admin.html` is served from `public/`, but a Netlify Edge Function challenges for credentials before serving it.
-- Both publishing functions independently verify the same HTTP Basic credentials.
-- GitHub credentials are read only from Netlify environment variables.
-- The function accepts only the expected data files, generated review-page paths, and hash-named cover files.
-- Keep this feature branch for testing. Do not merge to `main` until the preview and publishing flow have been tested.
-- Keep the fine-grained token private. If it is ever exposed, revoke it in GitHub and create a replacement.
+- The Cloudflare Pages middleware challenges for credentials before serving `admin.html` or either API endpoint.
+- GitHub credentials are read only from Cloudflare environment variables and are never sent to the browser.
+- The publishing function accepts only the expected data files, generated review-page paths, and hash-named cover files.
+- Test the Preview environment and confirm that publishing updates only the `cloudflare-pages-migration` branch before merging to `main`.
+- Keep the fine-grained GitHub token private. If it is ever exposed, revoke it in GitHub and create a replacement.
