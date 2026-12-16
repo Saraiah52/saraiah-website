@@ -1,16 +1,6 @@
 /* Exported from saraiah. website editor */
 const REVIEWS = [
   {
-    "slug": "this-is-where-we-die",
-    "title": "This Is Where We Die",
-    "author": "Cindy R. X. He",
-    "rating": 5,
-    "genres": [],
-    "cover": "assets/covers/uploads/5e03cfa68b60c66be4a587f06c00b5bc3daf93aa4b8034dc54ba2df0e94a8660.png",
-    "excerpt": "Six friends go to a private island, where buried secrets, betrayal and an unseen killer create a gripping, twist-filled thriller.",
-    "body": "Six friends with a shared secret past are slowly picked off one by one from a private island. This Is Where We Die is a fast paced, thrilling and compelling book with high stakes and edge-of-seat scenes. The gripping and captivating storyline will make you want more and is a 5 out of 5 from me.\n\nLast year, Sadie and seven of her friends went on a ski holiday. Only six of them returned. Thankfully, details were hushed up by Sadie’s wealthy parents and their connections. A year later, they go to a private island for graduation weekend with their classmates coming a couple days afterwards. But when no boats arrive, and the friends are slowly picked off one by one by an unseen killer, no one is safe. And no one can be trusted.\n\nI found the book thrilling and exciting, being among my favourites. Perhaps a little gory, but can be easily overlooked by the engaging dialogue and scenes. A well written, well thought out book. It is interesting while also exceeding creative expectations. There are twists you could never see coming and turns that will catch you by surprise.\n\nThis Is Where We Die is a must-read for all YA thriller lovers everywhere. If you are looking for a book that combines betrayal and secrets with loyalty and friendship, this is the book for you!"
-  },
-  {
     "slug": "the-reappearance-of-rachel-price",
     "title": "The Reappearance of Rachel Price",
     "author": "Holly Jackson",
@@ -37,5 +27,19 @@ const REVIEWS = [
     "cover": "assets/covers/uploads/3b52426edb4d2888ebf0ec326cb95b077808eec0c9e5bf2724d3238794cccb7c.png",
     "excerpt": "Six friends trapped with a sniper must uncover deadly secrets. Full of twists and suspense, Five Survive delivers thrills despite a disappointing ending.",
     "body": "Six friends trapped in an RV for eight hours. One sniper waiting. Five Survive is an eventful, twisty and exciting book that keeps you waiting for more. With a similar tone and thrill to The Reappearance of Rachel Price, Five Survive makes you think and contemplate every piece of dialogue. I would rate this book a solid 3.5 out of 5.\n\nWhen eighteen year old Red and her friends head off on a road trip, they weren’t expecting their RV to break down. In the middle of nowhere. With no reception. And then have their tires shot out by a sniper. They realise they have no choice but to figure out who the sniper is after, and why. As tension builds and secrets are revealed, bonds are broken and trust is lost. \n\nAlthough the plot and storyline were good, I didn’t enjoy this book as much as I would’ve liked to. It felt quite dragged out and the ending wasn’t as satisfying as I would have preferred. Perhaps with different characters and personalities it could’ve been written better.\n\nFive Survive is a good read with an interesting and captivating plot. The falling action and denouement aren’t as compelling as the climax, but still offer satisfactory closure. Even though the ending isn’t great, the plot and storyline are thrilling and exciting. It isn’t my favourite book by Holly Jackson, but Five Survive is still a good read."
+  },
+  {
+    "slug": "this-is-where-we-die",
+    "title": "This Is Where We Die",
+    "author": "Cindy R. X. He",
+    "rating": 5,
+    "genres": [
+      "Young Adult",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover": "assets/covers/uploads/5e03cfa68b60c66be4a587f06c00b5bc3daf93aa4b8034dc54ba2df0e94a8660.png",
+    "excerpt": "Six friends go to a private island, where buried secrets, betrayal and an unseen killer create a gripping, twist-filled thriller.",
+    "body": "Six friends with a shared secret past are slowly picked off one by one from a private island. This Is Where We Die is a fast paced, thrilling and compelling book with high stakes and edge-of-seat scenes. The gripping and captivating storyline will make you want more and is a 5 out of 5 from me.\n\nLast year, Sadie and seven of her friends went on a ski holiday. Only six of them returned. Thankfully, details were hushed up by Sadie’s wealthy parents and their connections. A year later, they go to a private island for graduation weekend with their classmates coming a couple days afterwards. But when no boats arrive, and the friends are slowly picked off one by one by an unseen killer, no one is safe. And no one can be trusted.\n\nI found the book thrilling and exciting, being among my favourites. Perhaps a little gory, but can be easily overlooked by the engaging dialogue and scenes. A well written, well thought out book. It is interesting while also exceeding creative expectations. There are twists you could never see coming and turns that will catch you by surprise.\n\nThis Is Where We Die is a must-read for all YA thriller lovers everywhere. If you are looking for a book that combines betrayal and secrets with loyalty and friendship, this is the book for you!"
   }
 ];
