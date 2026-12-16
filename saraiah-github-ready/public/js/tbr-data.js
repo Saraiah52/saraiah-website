@@ -27,5 +27,12 @@ const TBR = [
     "genre": "Young Adult, Mystery, Thriller",
     "note": "",
     "cover": "assets/covers/uploads/1ad1e051966b9d062c180c6cde5d60d3dbcce9c0ff9ac458ec0e8b6c221ac8b8.png"
+  },
+  {
+    "title": "Sorcery of Thorns",
+    "author": "Margaret Rogerson",
+    "genre": "Young Adult, Fantasy, Gothic",
+    "note": "",
+    "cover": "assets/covers/uploads/8985b658eb80192fa43e4a7cce29c901483a7952e98f8164d936f990c163c9ab.png"
   }
 ];
