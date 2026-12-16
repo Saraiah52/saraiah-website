@@ -1,12 +1,5 @@
-// The CMS stores browser-local edits here. Export the data files from admin.html to publish changes for everyone.
-try {
-  const saved = JSON.parse(localStorage.getItem("saraiah-cms-data") || "null");
-  if (saved) {
-    if (Array.isArray(saved.reviews)) REVIEWS.splice(0, REVIEWS.length, ...saved.reviews);
-    if (Array.isArray(saved.tbr)) TBR.splice(0, TBR.length, ...saved.tbr);
-    if (saved.siteInfo) Object.assign(SITE_INFO, saved.siteInfo);
-  }
-} catch (e) { console.warn("Could not load saved Saraiah CMS data", e); }
+// Public pages always use the committed data files. The admin editor restores
+// browser drafts separately and merges them with the repository data safely.
 const ROOT = document.body.dataset.root || "";
 const PAGE = document.body.dataset.page || "";
 const imageSrc = src => /^(data:image\/|https?:\/\/)/i.test(src || "") ? src : ROOT + (src || "");
