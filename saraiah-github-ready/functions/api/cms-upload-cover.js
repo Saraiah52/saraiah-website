@@ -31,7 +31,10 @@ async function githubRequest(url, token, body) {
   });
   const result = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error("GitHub rejected the cover upload (" + response.status + "). Check the token's Contents permission.");
+    const accepted = response.headers.get("x-accepted-github-permissions") || "";
+    const detail = typeof result.message === "string" ? result.message : "No explanation returned.";
+    const permissionHint = accepted ? " Required permission: " + accepted + "." : "";
+    throw new Error("GitHub upload error " + response.status + ": " + detail + permissionHint);
   }
   return result;
 }
