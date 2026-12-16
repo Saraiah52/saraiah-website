@@ -86,7 +86,7 @@
     const winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a]||a.localeCompare(b))[0];
     const item=results[winner];
     card.hidden=true;result.hidden=false;
-    result.innerHTML='<p class="eyebrow">YOUR READER PERSONALITY</p><div class="quiz-result-star">✦</div><p class="quiz-result-tag">'+item.tag+'</p><h2>'+item.name+'</h2><p class="quiz-result-copy">'+item.copy+'</p><p class="quiz-result-line">'+item.line+'</p><div class="quiz-result-actions"><button class="btn" type="button" id="quiz-again">Take it again</button><a class="quiz-text-link" href="wrapped.html">See your Reading Wrapped →</a></div>';
+    result.innerHTML='<p class="eyebrow">YOUR READER PERSONALITY</p><div class="quiz-result-star">✦</div><p class="quiz-result-tag">'+item.tag+'</p><h2>'+item.name+'</h2><p class="quiz-result-copy">'+item.copy+'</p><p class="quiz-result-line">'+item.line+'</p><div class="quiz-result-actions"><button class="btn" type="button" id="quiz-again">Take it again</button><a class="quiz-text-link" href="index.html">Back to the bookshelf →</a></div>';
     document.getElementById("quiz-again").addEventListener("click",()=>{
       answers.fill(null);current=0;result.hidden=true;card.hidden=false;render();card.scrollIntoView({behavior:"smooth",block:"start"});
     });
