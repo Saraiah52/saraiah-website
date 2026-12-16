@@ -23,6 +23,7 @@ async function githubRequest(url, token, body) {
     method: "POST",
     headers: {
       "accept": "application/vnd.github+json",
+      "user-agent": "saraiah-cms/1.0",
       "authorization": "Bearer " + token,
       "x-github-api-version": "2022-11-28",
       "content-type": "application/json"
