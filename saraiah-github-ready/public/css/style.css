@@ -175,3 +175,67 @@ img{height:auto}
     letter-spacing:.12em;
   }
 }
+
+
+/* My Favourites page */
+.faves-empty{
+  max-width:34rem;
+  margin:2rem auto;
+  text-align:center;
+  color:var(--brown);
+  font:italic 1.35rem/1.6 var(--serif);
+}
+.faves-empty[hidden]{display:none}
+.faves-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));
+  gap:1.5rem 2rem;
+  max-width:980px;
+  margin:0 auto;
+}
+.fave-card{
+  display:grid;
+  grid-template-columns:118px minmax(0,1fr);
+  gap:1.35rem;
+  align-items:start;
+  padding:1.2rem;
+  background:rgba(239,226,208,.42);
+  border:1px solid rgba(140,123,107,.45);
+}
+.fave-cover img,.fave-placeholder{
+  display:block;
+  width:100%;
+  aspect-ratio:2/3;
+  object-fit:cover;
+  box-shadow:4px 6px 14px -4px rgba(59,38,32,.35);
+}
+.fave-placeholder{
+  display:grid;
+  place-items:center;
+  padding:.6rem;
+  background:var(--paper);
+  color:var(--taupe);
+  font:italic 1.1rem/1.3 var(--serif);
+  text-align:center;
+  box-shadow:none;
+  border:1px solid rgba(140,123,107,.35);
+}
+.fave-copy h2{font-size:1.8rem;margin:.15rem 0 .35rem}
+.fave-copy .by{margin:0 0 .8rem}
+.fave-note{font:1.08rem/1.65 var(--serif);color:var(--brown);margin:.6rem 0 0}
+@media(max-width:480px){
+  .fave-card{grid-template-columns:94px minmax(0,1fr);gap:1rem;padding:1rem}
+  .fave-copy h2{font-size:1.55rem}
+}
+
+/* Favourite character feature shared by every generated review */
+.favourite-character{
+  max-width:46rem;
+  margin:0 auto 2.5rem;
+  padding:1.4rem 1.6rem;
+  background:rgba(239,226,208,.5);
+  border-block:1px solid rgba(107,31,46,.25);
+}
+.favourite-character .eyebrow{margin-bottom:.35rem}
+.favourite-character h2{font-size:2rem;margin:.15rem 0 .45rem}
+.favourite-character p:last-child{margin:0;color:var(--brown);font-family:var(--serif);font-size:1.15rem;line-height:1.65}
