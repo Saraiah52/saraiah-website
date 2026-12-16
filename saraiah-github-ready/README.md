@@ -1,0 +1,10 @@
+# saraiah.
+
+Repository layout:
+- `public/` — the public website deployed to Netlify.
+- `admin.html` — private/local visual editor. It must remain outside `public/`.
+- `EDITING-GUIDE.md` — editing instructions.
+
+Netlify publish directory: `public`.
+
+Keep this GitHub repository private. Netlify publishes only the `public/` directory, so `admin.html` is not deployed.
