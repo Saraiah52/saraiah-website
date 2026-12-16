@@ -2,16 +2,16 @@
 
 The browser editor publishes website changes through Cloudflare Pages Functions and the GitHub API.
 
-For the complete Cloudflare project setup, see [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).
+For the full Cloudflare project setup, see [CLOUDFLARE-SETUP.md](CLOUDFLARE-SETUP.md).
 
 ## Required Cloudflare variables and secrets
 
-In the Cloudflare Pages project, open **Settings → Variables and Secrets**. Add these for both Preview and Production:
+In the Cloudflare Pages project, open **Settings → Variables and Secrets**. For the initial migration-branch deployment, set these in the Production environment:
 
 - `CMS_USERNAME` — a private editor username.
 - `CMS_PASSWORD` — a strong, unique editor password. Do not reuse another account password.
 - `GITHUB_TOKEN` — a GitHub fine-grained personal access token stored as a secret.
-- `CMS_GITHUB_BRANCH` — use `cloudflare-pages-migration` for Preview and `main` for Production.
+- `CMS_GITHUB_BRANCH` — `cloudflare-pages-migration` for the first test; change it to `main` only after the pull request is merged and Cloudflare's Production branch has been switched to `main`.
 
 The GitHub token should be limited to the `saraiah-website` repository and have only **Contents: Read and write** permission. Never put the token in the browser, in GitHub source files, or in chat.
 
@@ -34,5 +34,5 @@ After the deployment is ready, visit the Pages site URL plus `/admin.html`. The 
 - The Cloudflare Pages middleware challenges for credentials before serving `admin.html` or either API endpoint.
 - GitHub credentials are read only from Cloudflare environment variables and are never sent to the browser.
 - The publishing function accepts only the expected data files, generated review-page paths, and hash-named cover files.
-- Test the Preview environment and confirm that publishing updates only the `cloudflare-pages-migration` branch before merging to `main`.
+- Test the `cloudflare-pages-migration` branch and confirm publishing updates only that branch before merging to `main`.
 - Keep the fine-grained GitHub token private. If it is ever exposed, revoke it in GitHub and create a replacement.
