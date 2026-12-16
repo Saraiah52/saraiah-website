@@ -20,7 +20,7 @@ function constantTimeEqual(actual, expected) {
 
 export async function onRequest({ request, env, next }) {
   const pathname = new URL(request.url).pathname;
-  const isProtectedPath = pathname === "/admin.html" || pathname === "/api/cms-publish" || pathname === "/api/cms-upload-cover";
+  const isProtectedPath = pathname === "/admin.html" || pathname === "/api/cms-publish" || pathname === "/api/cms-upload-cover" || pathname === "/api/cms-github-check";
 
   if (!isProtectedPath) return next();
 
