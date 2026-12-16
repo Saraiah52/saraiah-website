@@ -7,7 +7,8 @@ const REVIEWS = [
     "rating": 5,
     "genres": [
       "Young Adult",
-      "Mystery & Thriller"
+      "Mystery",
+      "Thriller"
     ],
     "cover": "assets/covers/rachel-price.png",
     "excerpt": "Sixteen years after she vanished, Rachel Price walks back into her daughter's life, and no one is who they seem.",
