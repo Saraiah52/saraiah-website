@@ -240,3 +240,97 @@ img{height:auto}
 .favourite-character .eyebrow{margin-bottom:.35rem}
 .favourite-character h2{font-size:2rem;margin:.15rem 0 .45rem}
 .favourite-character p:last-child{margin:0;color:var(--brown);font-family:var(--serif);font-size:1.15rem;line-height:1.65}
+
+
+/* Reading Wrapped */
+.wrapped-page{padding-bottom:4rem}
+.wrapped-intro{text-align:center;padding-top:4.5rem;padding-bottom:2.5rem}
+.wrapped-intro h1{margin:.25rem 0 .7rem}
+.wrapped-intro h1 em{color:#a34e68}
+.wrapped-lead{max-width:38rem;margin:0 auto 1.5rem;color:var(--brown);font:1.25rem/1.6 var(--serif)}
+.wrapped-controls{display:flex;justify-content:center;align-items:center;gap:.8rem;flex-wrap:wrap}
+.wrapped-controls label{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.wrapped-controls select{min-width:110px;padding:.65rem .8rem;border:1px solid var(--taupe);background:#fffaf3;color:var(--choc);font:inherit}
+.wrapped-stage{max-width:900px;margin:1rem auto 0;scroll-margin-top:1rem}
+.wrapped-frame{position:relative;overflow:hidden;min-height:590px;padding:1.4rem 2rem 1.2rem;border-radius:12px;color:#fff7f0;background:radial-gradient(circle at 90% 12%,rgba(255,190,202,.23),transparent 23%),radial-gradient(circle at 8% 88%,rgba(242,173,148,.2),transparent 25%),linear-gradient(135deg,#451329 0%,#70223e 52%,#a34564 100%);box-shadow:0 18px 48px rgba(59,38,32,.2)}
+.wrapped-frame:after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-150px;bottom:-170px;pointer-events:none}
+.wrapped-frame-top,.wrapped-frame-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.wrapped-brand,.wrapped-count,.wrapped-hint{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,247,240,.78)}
+.wrapped-progress{height:3px;background:rgba(255,255,255,.2);margin:1rem 0 0;position:relative;z-index:1}
+.wrapped-progress span{display:block;width:0;height:100%;background:#f4c5b3;transition:width .25s ease}
+.wrapped-slide{position:relative;z-index:1;min-height:435px;padding:2rem 1rem 1.5rem;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.wrapped-kicker{margin:0 0 1rem;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#f6c9b9}
+.wrapped-slide h2{max-width:680px;color:#fff7f0;font-size:clamp(2.7rem,7vw,5.2rem);line-height:.98;margin:.2rem 0 1.1rem}
+.wrapped-slide h2 em{color:#f1b9a9}
+.wrapped-copy{max-width:40rem;margin:.5rem 0 1.25rem;color:rgba(255,247,240,.87);font:1.3rem/1.55 var(--serif)}
+.wrapped-number{font:500 clamp(6rem,17vw,11rem)/.9 var(--serif);letter-spacing:-.06em;color:#fff7f0}
+.wrapped-number-small{font-size:clamp(5rem,12vw,8rem);color:#f1b9a9;margin:.35rem 0}
+.wrapped-rating{font-size:clamp(5rem,13vw,8.5rem)}
+.wrapped-rating small{font-size:.3em;letter-spacing:0}
+.wrapped-author{font-size:clamp(2.7rem,7vw,5.5rem)!important;max-width:620px}
+.wrapped-sticker{align-self:flex-end;margin-top:1rem;padding:1.1rem 1.3rem;border:1px solid rgba(255,255,255,.6);font-size:.8rem;letter-spacing:.18em;line-height:1.5;text-align:center;transform:rotate(5deg);color:#ffe6d7}
+.wrapped-rating-track{width:min(100%,380px);height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:.5rem}
+.wrapped-rating-track i{display:block;height:100%;border-radius:99px;background:#f1b9a9}
+.wrapped-formats{width:min(100%,480px);margin:.5rem 0 1.2rem}
+.wrapped-format-row{margin:0 0 1rem}
+.wrapped-format-row>div:first-child{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;letter-spacing:.14em}
+.wrapped-format-row strong{font:500 1.2rem var(--serif);letter-spacing:0}
+.wrapped-meter{height:7px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:.35rem;overflow:hidden}
+.wrapped-meter i{display:block;height:100%;background:#f1b9a9;border-radius:99px}
+.wrapped-book-list{width:min(100%,600px);list-style:none;padding:0;margin:.1rem 0}
+.wrapped-book-list li{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding:.5rem 0;border-bottom:1px solid rgba(255,255,255,.2);font:1.1rem var(--serif)}
+.wrapped-book-list small{font: .78rem var(--sans);color:rgba(255,247,240,.72);text-align:right}
+.wrapped-cta{display:inline-block;margin-top:1rem;padding:.8rem 1.1rem;border:1px solid rgba(255,255,255,.7);color:#fff7f0;text-decoration:none;letter-spacing:.08em}
+.wrapped-cta:hover{background:rgba(255,255,255,.12)}
+.wrapped-nav{border:0;background:transparent;color:#fff7f0;font:inherit;cursor:pointer;padding:.5rem .2rem}
+.wrapped-nav:disabled{opacity:.3;cursor:default}
+.wrapped-disclaimer{max-width:760px;margin:.8rem auto 0;color:var(--taupe);font-size:.78rem;text-align:center}
+.wrapped-empty{text-align:center;max-width:620px;padding:3rem 1.5rem}
+.wrapped-empty[hidden],.wrapped-stage[hidden]{display:none}
+.wrapped-empty p{color:var(--brown)}
+.wrapped-quiz-link{text-align:center;padding:4rem 1rem 1rem}
+.wrapped-quiz-link h2{margin:.2rem 0 .5rem}
+.wrapped-quiz-link p:not(.eyebrow){color:var(--brown);font:1.2rem var(--serif)}
+
+/* Reader personality quiz */
+.reader-quiz-page{padding-bottom:4rem}
+.quiz-intro{text-align:center;padding-top:4rem;padding-bottom:2rem}
+.quiz-intro h1{max-width:850px;margin:.3rem auto .8rem}
+.quiz-intro h1 em{color:#a34e68}
+.quiz-intro>p:last-child{color:var(--brown);font:1.25rem var(--serif)}
+.quiz-area{max-width:850px;margin:0 auto;scroll-margin-top:1rem}
+.quiz-card,.quiz-result{padding:clamp(1.3rem,4vw,2.5rem);background:#fffaf3;border:1px solid rgba(140,123,107,.42);box-shadow:0 12px 36px rgba(59,38,32,.08)}
+.quiz-progress-top{display:flex;justify-content:space-between;gap:1rem;color:var(--taupe);font-size:.7rem;letter-spacing:.14em}
+.quiz-progress{height:4px;background:#eadfd3;margin:1rem 0 2rem}
+.quiz-progress span{display:block;height:100%;width:0;background:var(--burg);transition:width .2s ease}
+.quiz-card h2{font-size:clamp(2rem,5vw,3.3rem);margin:0 0 .55rem}
+.quiz-instruction{color:var(--taupe);margin:.2rem 0 1.3rem;font-size:.9rem}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.quiz-option{display:flex;align-items:flex-start;gap:.9rem;min-height:82px;padding:1rem;border:1px solid #ddcfc1;background:#fffdf9;color:var(--choc);font:1.05rem/1.45 var(--serif);text-align:left;cursor:pointer;transition:border-color .15s ease,background .15s ease,transform .15s ease}
+.quiz-option:hover{border-color:var(--burg);transform:translateY(-1px)}
+.quiz-option.selected{border-color:var(--burg);background:#f2e5e0;box-shadow:inset 0 0 0 1px var(--burg)}
+.quiz-option-letter{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#efe2d0;color:var(--burg);font: .8rem var(--sans)}
+.quiz-option.selected .quiz-option-letter{background:var(--burg);color:#fff}
+.quiz-buttons{display:flex;justify-content:space-between;align-items:center;margin-top:1.5rem}
+.quiz-back{border:0;background:transparent;color:var(--burg);font:inherit;cursor:pointer;padding:.7rem}
+.quiz-back:disabled{opacity:.3;cursor:default}
+.quiz-card button:disabled{opacity:.45;cursor:default}
+.quiz-result{text-align:center;max-width:760px;margin:0 auto}
+.quiz-result[hidden],.quiz-card[hidden]{display:none}
+.quiz-result-star{font-size:3.4rem;color:#a34e68;margin:.5rem 0}
+.quiz-result-tag{margin:0 0 .5rem;color:var(--taupe);font-size:.7rem;letter-spacing:.19em}
+.quiz-result h2{font-size:clamp(2.8rem,7vw,5rem);margin:.3rem 0 1rem}
+.quiz-result-copy{max-width:580px;margin:0 auto;color:var(--brown);font:1.35rem/1.65 var(--serif)}
+.quiz-result-line{margin:1.3rem 0 1.8rem;color:var(--burg);font-style:italic}
+.quiz-result-actions{display:flex;justify-content:center;gap:1.3rem;align-items:center;flex-wrap:wrap}
+.quiz-text-link{color:var(--burg);text-decoration:none;border-bottom:1px solid var(--taupe);padding:.5rem 0}
+@media(max-width:640px){
+  .wrapped-frame{min-height:600px;padding:1.1rem 1rem}
+  .wrapped-slide{min-height:465px;padding:1.7rem .35rem 1rem}
+  .wrapped-book-list li{font-size:1rem;align-items:flex-start}
+  .wrapped-book-list small{max-width:42%;font-size:.68rem}
+  .wrapped-hint{display:none}
+  .quiz-options{grid-template-columns:1fr}
+  .quiz-option{min-height:70px}
+  .quiz-progress-top{font-size:.6rem}
+}
