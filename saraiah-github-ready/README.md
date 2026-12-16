@@ -11,3 +11,5 @@ Keep this GitHub repository private. Netlify publishes only the `public/` direct
 
 
 CMS publishing setup is documented in CMS-SETUP.md. The editor is served at /admin.html and protected by a server-side Netlify Edge Function.
+
+The secure CMS publishing changes are being tested on the `feature/secure-cms-publishing` branch before merging.
