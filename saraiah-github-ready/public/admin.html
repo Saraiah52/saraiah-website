@@ -37,11 +37,12 @@ $('t-save').onclick=()=>{const title=$('t-title').value.trim();if(!title){alert(
 $('s-save').onclick=()=>{data.siteInfo={currentlyReading:$('s-reading').value,currentAuthor:$('s-author').value,currentNote:$('s-note').value,favouriteThought:$('s-thought').value,favouriteThoughtBy:$('s-by').value};persist();alert('Homepage details saved in this browser.')};document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['reviews','tbr','home','export'].forEach(x=>$('tab-'+x).hidden=x!==b.dataset.tab)});
 
 async function uploadCoverForPublish(value,cache,assets){
-  if(!/^data:image\\//i.test(value||''))return value;
-  const match=value.match(/^data:(image\\/(?:png|jpeg|webp|gif));base64,([A-Za-z0-9+/=]+)$/);
-  if(!match)throw new Error('One cover image has an unsupported format. Please upload a PNG, JPG, WebP or GIF.');
-  const mime=match[1],ext=({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'})[mime];
-  const bytes=Uint8Array.from(atob(match[2]),c=>c.charCodeAt(0));
+  if(typeof value!=='string'||!value.startsWith('data:image/'))return value;
+  const comma=value.indexOf(',');
+  const mime=['image/png','image/jpeg','image/webp','image/gif'].find(type=>value.startsWith('data:'+type+';base64,'));
+  if(comma<0||!mime)throw new Error('One cover image has an unsupported format. Please upload a PNG, JPG, WebP or GIF.');
+  const ext=({'image/png':'png','image/jpeg':'jpg','image/webp':'webp','image/gif':'gif'})[mime];
+  const bytes=Uint8Array.from(atob(value.slice(comma+1)),c=>c.charCodeAt(0));
   const digest=await crypto.subtle.digest('SHA-256',bytes);
   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
   const path='assets/covers/uploads/'+hash+'.'+ext;
@@ -55,26 +56,26 @@ async function uploadCoverForPublish(value,cache,assets){
 }
 function reviewPageHtml(r){
   const title=esc(r.title),author=esc(r.author),slug=esc(r.slug),genres=(r.genres||[]).join(', ');
-  const cover=/^(https?:\\/\\/|\\/)/i.test(r.cover||'')?esc(r.cover):'../'+esc(r.cover||'assets/covers/rachel-price.png');
+  const rawCover=String(r.cover||'assets/covers/rachel-price.png');
+  const cover=(rawCover.startsWith('https://')||rawCover.startsWith('http://')||rawCover.startsWith('/'))?esc(rawCover):'../'+esc(rawCover);
   const rating=Math.max(1,Math.min(5,Number(r.rating)||5)),description=esc(r.excerpt||('Saraiah reviews '+r.title+' by '+r.author+'.'));
-  const paragraphs=String(r.body||r.excerpt||'').split(/\\n\\s*\\n/).filter(Boolean).map(p=>'<p>'+esc(p).replace(/\\*([^*]+)\\*/g,'<em>$1</em>').replace(/\\n/g,'<br>')+'</p>').join('\\n');
+  const paragraphs=String(r.body||r.excerpt||'').split('\n\n').filter(Boolean).map(p=>'<p>'+esc(p).split('\n').join('<br>')+'</p>').join('\n');
   const stars='★'.repeat(rating)+'☆'.repeat(5-rating),pageTitle=title+' Review | '+author+' | saraiah.';
   const jsonLd=JSON.stringify({"@context":"https://schema.org","@type":"Review","name":r.title+" review","author":{"@type":"Person","name":"Saraiah"},"itemReviewed":{"@type":"Book","name":r.title,"author":{"@type":"Person","name":r.author}},"reviewRating":{"@type":"Rating","ratingValue":String(rating),"bestRating":"5"}});
-  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(pageTitle)+'</title><meta name="description" content="'+description+'"><link rel="icon" href="../assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><link rel="canonical" href="https://saraiah.com/reviews/'+slug+'.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="saraiah."><meta property="og:title" content="'+esc(pageTitle)+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="https://saraiah.com/reviews/'+slug+'.html"><meta property="og:image" content="'+(/^(https?:\\/\\/)/i.test(r.cover||'')?esc(r.cover):'https://saraiah.com/'+esc(r.cover||'assets/covers/rachel-price.png'))+'"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">'+jsonLd.replace(/</g,'\\u003c')+'</script></head><body data-page="reviews" data-root="../"><header id="site-header"></header><main><div class="wrap"><div class="review-wrap"><div class="review-intro"><figure class="cover-float"><img src="'+cover+'" alt="Cover of '+title+'" width="258" height="395"></figure><header class="review-head"><p class="genre">A review</p><h1>'+title+'</h1><p class="by">by '+author+'</p><span class="stars" role="img" aria-label="'+rating+' out of 5 stars">'+stars+'</span><dl class="facts"><dt>Rating</dt><dd>'+rating+'/5 stars</dd><dt>Genre</dt><dd>'+esc(genres)+'</dd><dt>Review by</dt><dd>Saraiah</dd></dl></header></div><article class="review">'+paragraphs+'</article></div></div><p class="signoff">Review by Saraiah</p><hr class="rule"><div class="backlinks"><a class="btn" href="../reviews.html">Back to the bookshelf</a><a class="btn" href="../index.html">Back to home</a></div></main><footer id="site-footer"></footer><script src="../js/main.js"></script></body></html>';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(pageTitle)+'</title><meta name="description" content="'+description+'"><link rel="icon" href="../assets/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="../css/style.css"><link rel="canonical" href="https://saraiah.com/reviews/'+slug+'.html"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:site_name" content="saraiah."><meta property="og:title" content="'+esc(pageTitle)+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="https://saraiah.com/reviews/'+slug+'.html"><meta property="og:image" content="'+((String(r.cover||'').startsWith('https://')||String(r.cover||'').startsWith('http://'))?esc(r.cover):'https://saraiah.com/'+String(r.cover||'assets/covers/rachel-price.png'))+'"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">'+jsonLd.replace(/</g,'\\u003c')+'</script></head><body data-page="reviews" data-root="../"><header id="site-header"></header><main><div class="wrap"><div class="review-wrap"><div class="review-intro"><figure class="cover-float"><img src="'+cover+'" alt="Cover of '+title+'" width="258" height="395"></figure><header class="review-head"><p class="genre">A review</p><h1>'+title+'</h1><p class="by">by '+author+'</p><span class="stars" role="img" aria-label="'+rating+' out of 5 stars">'+stars+'</span><dl class="facts"><dt>Rating</dt><dd>'+rating+'/5 stars</dd><dt>Genre</dt><dd>'+esc(genres)+'</dd><dt>Review by</dt><dd>Saraiah</dd></dl></header></div><article class="review">'+paragraphs+'</article></div></div><p class="signoff">Review by Saraiah</p><hr class="rule"><div class="backlinks"><a class="btn" href="../reviews.html">Back to the bookshelf</a><a class="btn" href="../index.html">Back to home</a></div></main><footer id="site-footer"></footer><script src="../js/main.js"></script></body></html>';
 }
 async function publishToGitHub(){
   const button=$('publish-all'),status=$('export-status');button.disabled=true;button.textContent='Publishing…';
   try{
     const snapshot=JSON.parse(JSON.stringify(data)),cache=new Map(),assets=[];
     const books=[...(snapshot.reviews||[]),...(snapshot.tbr||[])];
-    for(let i=0;i<books.length;i++){const book=books[i];if(/^data:image\\//i.test(book.cover||'')){status.textContent='Uploading cover '+(i+1)+' of '+books.length+'…';book.cover=await uploadCoverForPublish(book.cover,cache,assets)}}
+    for(let i=0;i<books.length;i++){const book=books[i];if(typeof book.cover==='string'&&book.cover.startsWith('data:image/')){status.textContent='Uploading cover '+(i+1)+' of '+books.length+'…';book.cover=await uploadCoverForPublish(book.cover,cache,assets)}}
     const files=[
       {path:'js/reviews-data.js',content:js('REVIEWS',snapshot.reviews)},
       {path:'js/tbr-data.js',content:js('TBR',snapshot.tbr)},
       {path:'js/site-data.js',content:js('SITE_INFO',snapshot.siteInfo)}
     ];
     for(const review of snapshot.reviews||[]){
-      if(review.slug==='the-reappearance-of-rachel-price')continue;
       if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(review.slug||''))throw new Error('A review has an invalid URL slug. Please use lowercase letters and hyphens.');
       files.push({path:'reviews/'+review.slug+'.html',content:reviewPageHtml(review)});
     }
