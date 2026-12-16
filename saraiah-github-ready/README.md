@@ -8,3 +8,6 @@ Repository layout:
 Netlify publish directory: `public`.
 
 Keep this GitHub repository private. Netlify publishes only the `public/` directory, so `admin.html` is not deployed.
+
+
+CMS publishing setup is documented in CMS-SETUP.md. The editor is served at /admin.html and protected by a server-side Netlify Edge Function.
