@@ -5,8 +5,8 @@ const PAGE = document.body.dataset.page || "";
 const imageSrc = src => /^(data:image\/|https?:\/\/)/i.test(src || "") ? src : ROOT + (src || "");
 const stars = n => '<span class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + "★".repeat(n) + '<span class="off">' + "★".repeat(5 - n) + "</span></span>";
 const link = (href, label, key) => `<a href="${ROOT}${href}"${PAGE === key ? ' aria-current="page"' : ""}>${label}</a>`;
-document.getElementById("site-header").innerHTML = `<div class="wrap bar"><a class="brand" href="${ROOT}index.html" aria-label="saraiah. home"><img src="${ROOT}assets/logo-mark.png" alt=""><span>saraiah.</span></a><nav aria-label="Main">${link("index.html","Home","home")}${link("reviews.html","Reviews","reviews")}${link("tbr.html","TBR","tbr")}${link("about.html","About","about")}</nav></div>`;
-document.getElementById("site-footer").innerHTML = `<div class="wrap foot"><div><a class="brand" href="${ROOT}index.html"><img src="${ROOT}assets/logo-mark.png" alt=""><span>saraiah.</span></a><p class="tag">Read slowly. Underline everything.</p></div><nav aria-label="Footer">${link("index.html","Home","")}${link("reviews.html","Reviews","")}${link("tbr.html","TBR","")}${link("about.html","About","")}${link("contact.html","Get in touch","")}</nav><p class="copy">© ${new Date().getFullYear()} saraiah. All rights reserved.</p></div>`;
+document.getElementById("site-header").innerHTML = `<div class="wrap bar"><a class="brand" href="${ROOT}index.html" aria-label="saraiah. home"><img src="${ROOT}assets/logo-mark.png" alt=""><span>saraiah.</span></a><nav aria-label="Main">${link("index.html","Home","home")}${link("reviews.html","Reviews","reviews")}${link("faves.html","Faves","faves")}${link("tbr.html","TBR","tbr")}${link("about.html","About","about")}</nav></div>`;
+document.getElementById("site-footer").innerHTML = `<div class="wrap foot"><div><a class="brand" href="${ROOT}index.html"><img src="${ROOT}assets/logo-mark.png" alt=""><span>saraiah.</span></a><p class="tag">Read slowly. Underline everything.</p></div><nav aria-label="Footer">${link("index.html","Home","")}${link("reviews.html","Reviews","")}${link("faves.html","Faves","")}${link("tbr.html","TBR","")}${link("about.html","About","")}${link("contact.html","Get in touch","")}</nav><p class="copy">© ${new Date().getFullYear()} saraiah. All rights reserved.</p></div>`;
 const card = r => `<a class="card" href="${ROOT}reviews/${r.slug}.html" data-genres="${r.genres.join("|")}"><div class="cover"><img src="${imageSrc(r.cover)}" alt="Cover of ${r.title}"></div><div class="info"><p class="genre">${r.genres.join(", ")}</p><h3>${r.title}</h3><p class="by">by ${r.author}</p>${stars(r.rating)}<p class="ex">${r.excerpt}</p><span class="more">Read the full review</span></div></a>`;
 const latest = document.getElementById("latest");
 if (latest) latest.innerHTML = REVIEWS.slice(0, 3).map(card).join("");
@@ -30,6 +30,26 @@ if (tbr) {
   document.getElementById("tbr-empty").hidden = TBR.length > 0;
   const n = document.getElementById("tbr-count");
   if (TBR.length) n.textContent = TBR.length + (TBR.length === 1 ? " book" : " books") + " and counting.";
+}
+
+
+const favesGrid = document.getElementById("faves-grid");
+if (favesGrid) {
+  const safeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+  const favourites = Array.isArray(FAVOURITES) ? FAVOURITES : [];
+  favesGrid.innerHTML = favourites.map(book => {
+    const title = safeHTML(book.title || "Untitled book");
+    const author = safeHTML(book.author || "");
+    const cover = book.cover
+      ? '<img src="' + safeHTML(imageSrc(book.cover)) + '" alt="Cover of ' + title + '">'
+      : '<div class="fave-placeholder" aria-hidden="true">A favourite read</div>';
+    const note = book.note ? '<p class="fave-note">' + safeHTML(book.note).replace(/\n/g, "<br>") + '</p>' : "";
+    return '<article class="fave-card"><div class="fave-cover">' + cover + '</div><div class="fave-copy"><h2>' + title + '</h2>' + (author ? '<p class="by">by ' + author + '</p>' : '') + note + '</div></article>';
+  }).join("");
+  const empty = document.getElementById("faves-empty");
+  if (empty) empty.hidden = favourites.length > 0;
 }
 
 // Homepage personal touches. Edit js/site-data.js to change these.
