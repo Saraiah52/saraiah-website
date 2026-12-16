@@ -142,3 +142,36 @@ img{height:auto}
 
 /* Netlify Forms spam-trap field: hidden from real visitors */
 .hidden-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+
+/* Mobile header: keep the navigation above page content on narrow screens */
+@media(max-width:640px){
+  header{position:relative;top:auto}
+  .bar{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:.45rem 0;
+    padding-top:.7rem;
+    padding-bottom:.8rem;
+  }
+  .bar .brand{
+    flex:0 0 100%;
+    justify-content:center;
+  }
+  .bar nav{
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:.2rem clamp(.7rem,3vw,1.1rem);
+    line-height:1.4;
+  }
+  .bar nav a{
+    margin:0;
+    padding:.25rem 0;
+    font-size:.7rem;
+    letter-spacing:.12em;
+  }
+}
