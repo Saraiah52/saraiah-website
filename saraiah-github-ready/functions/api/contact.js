@@ -116,15 +116,12 @@ export async function onRequestPost({ request, env }) {
         "content-type": "application/json"
       },
       body: JSON.stringify({
+        to: env.CONTACT_TO_EMAIL,
         from: {
           address: env.CONTACT_FROM_EMAIL,
           name: "saraiah. website"
         },
-        to: [env.CONTACT_TO_EMAIL],
-        reply_to: {
-          address: senderEmail,
-          name
-        },
+        reply_to: senderEmail,
         subject: "New message from saraiah.com",
         text
       })
