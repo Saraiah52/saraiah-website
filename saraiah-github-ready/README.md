@@ -1,14 +1,20 @@
 # saraiah.
 
-Repository layout (relative to this Netlify base directory):
-- `public/` — the public website deployed to Netlify.
-- `public/admin.html` — the CMS editor, protected by a server-side Netlify Edge Function.
-- `netlify/functions/` — secure CMS publishing endpoints.
-- `netlify/edge-functions/` — access protection for the editor.
-- `CMS-SETUP.md` — CMS publishing setup instructions.
+Repository layout (relative to this project directory):
+- `public/` — the public website.
+- `public/admin.html` — the private CMS editor.
+- `public/_routes.json` — limits Pages Function execution to the editor and API paths.
+- `functions/_middleware.js` — protects the editor and publishing API with sign-in.
+- `functions/api/` — secure CMS publishing and cover-upload endpoints.
+- `CLOUDFLARE-SETUP.md` — Cloudflare Pages deployment instructions.
+- `CMS-SETUP.md` — CMS variables, publishing, and security notes.
 
-Netlify publish directory: `public`.
+Cloudflare Pages build settings:
+- Root directory: `saraiah-github-ready`
+- Build command: `exit 0`
+- Build output directory: `public`
+- Production branch: `main`
 
-This repository is currently public to allow Netlify deploy previews. Never commit passwords, API tokens, private personal information, or other secrets. Keep credentials in Netlify environment variables.
+Never commit passwords, API tokens, private personal information, or other secrets. Keep credentials in Cloudflare environment variables and secrets.
 
-The secure CMS publishing changes are being tested on the `feature/secure-cms-publishing` branch before merging to `main`.
+The existing Netlify configuration is retained as a rollback reference until the Cloudflare deployment has been fully tested.
