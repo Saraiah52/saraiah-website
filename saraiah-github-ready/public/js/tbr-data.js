@@ -34,5 +34,12 @@ const TBR = [
     "genre": "Young Adult, Fantasy, Gothic",
     "note": "",
     "cover": "assets/covers/uploads/8985b658eb80192fa43e4a7cce29c901483a7952e98f8164d936f990c163c9ab.png"
+  },
+  {
+    "title": "Divine Rivals",
+    "author": "Rebecca Ross",
+    "genre": "Young Adult, Fantasy, Romance",
+    "note": "",
+    "cover": "assets/covers/uploads/90cde4b938f4465d5625b40fa91e17f32260c80ec3b683e0fe722e1229dc6791.png"
   }
 ];
