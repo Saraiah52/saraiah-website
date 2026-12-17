@@ -140,6 +140,8 @@ export async function onRequestPost({ request, env }) {
       seen.add(path);
       treeEntries.push({
         path: ROOT + path,
+        mode: "100644",
+        type: "blob",
         sha: null
       });
     }
