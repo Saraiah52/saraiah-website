@@ -353,3 +353,9 @@ img{height:auto}
 }
 .author-books{padding:2rem 0}
 .author-books .head{margin-bottom:1.8rem}
+
+
+/* Give the Authors directory a little breathing room before the footer */
+.authors-page {
+  padding-bottom: 6rem;
+}
