@@ -142,3 +142,30 @@ img{height:auto}
 
 /* Netlify Forms spam-trap field: hidden from real visitors */
 .hidden-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+
+
+/* Keep the nightstand illustration transparent and free of the old dark frame */
+.nightstand-art {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.nightstand-art img {
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  mix-blend-mode: multiply;
+}
