@@ -1,6 +1,22 @@
 /* Exported from saraiah. website editor */
 const REVIEWS = [
   {
+    "slug": "such-a-good-liar",
+    "title": "Such A Good Liar",
+    "author": "Sue Wallman",
+    "rating": 2,
+    "genres": [
+      "Young Adult",
+      "Mystery",
+      "Thriller"
+    ],
+    "cover": "assets/covers/uploads/21c29e53b57987538b109971d8da3d76aab813ae73b32913c97c357541e3c175.png",
+    "excerpt": "Shannon seeks revenge using a false identity, but uneven pacing, shallow characters and a rushed conclusion make this an underwhelming read",
+    "body": "Lydia arrives on a remote island with one goal; get revenge on the Harrington sisters. But there’s a catch: Lydia isn’t Lydia. Such A Good Liar is a slow paced book with lies, betrayal, secrets and a rushed conclusion. I would rate this book a 2 out of 5 stars.\n\nSeventeen year old Shannon arrives at an exclusive island posing as wealthy Lydia Cornwallis. She strives to get revenge on the Harrington sisters for what they did to her mother. Shannon will make them pay. But when unexpected bad weather shuts the island off from visitors, she is forced to make quick decisions and as the lies pile up she is made to question everything.\n\nWhile having a good plot and storyline, the pacing of Such A Good Liar was quite off. The exposition and rising action were dragged out over many chapters and the resolution was rushed. The characters themselves were shallow and didn’t have much to them which made the storyline less engaging.\n\nNegatives aside, Such A Good Liar was an interesting read. I found the regrets and rash decisions very captivating and the twists were compelling. But the pacing was confusing and disruptive. Overall, I wouldn’t read this again and wouldn’t highly recommend it.",
+    "favouriteCharacter": "Miriam",
+    "favouriteCharacterNote": "Although Miriam was a minor character as Lydia's tutor, she is somehow my favourite characters. Perhaps it's because I don't like any of the others but Miriam was always trying so hard to do what Lydia wanted. She was persistent and attentive, always there to help."
+  },
+  {
     "slug": "the-reappearance-of-rachel-price",
     "title": "The Reappearance of Rachel Price",
     "author": "Holly Jackson",
