@@ -162,7 +162,6 @@ function authorPageHtml(author,allReviews){
 }
 
 async function publishToGitHub(){
-async function publishToGitHub(){
   const button=$('publish-all'),status=$('export-status');button.disabled=true;button.textContent='Publishing…';
   try{
     const snapshot=JSON.parse(JSON.stringify(data)),cache=new Map(),assets=[];
