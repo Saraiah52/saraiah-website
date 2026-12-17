@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">A stack of vintage books</title>
+<desc id="desc">Four burgundy antique books with cream page edges and fine engraved gold details.</desc>
+<defs>
+  <pattern id="pages" width="8" height="8" patternUnits="userSpaceOnUse">
+    <path d="M0 1H8 M0 4H8 M0 7H8" stroke="#b88e70" stroke-width=".8" opacity=".55"/>
+  </pattern>
+  <g id="ornament" fill="none" stroke="#d6b58e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-46 0 C-26 -21 -14 -21 0 0 C14 21 26 21 46 0"/>
+    <path d="M-35 0 C-25 10 -20 10 -12 0 C-20 -10 -25 -10 -35 0Z M35 0 C25 10 20 10 12 0 C20 -10 25 -10 35 0Z"/>
+    <path d="M0 -20 C-10 -10 -10 -4 0 0 C10 -4 10 -10 0 -20Z M0 20 C-10 10 -10 4 0 0 C10 4 10 10 0 20Z"/>
+    <circle cx="0" cy="0" r="4"/>
+    <path d="M-62 -17q12 17 0 34 M62 -17q-12 17 0 34"/>
+  </g>
+  <g id="booklines" fill="none" stroke="#d6b58e" stroke-width="2.1" opacity=".88">
+    <path d="M14 5v56 M23 4v54 M34 3v52 M46 2v50"/>
+    <path d="M-8 5v56 M-17 4v54 M-28 3v52 M-40 2v50"/>
+  </g>
+</defs>
+<!-- loose engraved pencil marks beneath the stack -->
+<g fill="none" stroke="#7c3941" stroke-width="2" stroke-linecap="round" opacity=".72">
+  <path d="M82 493q92-17 167-7t162 4q104-3 199 3t192-14"/>
+  <path d="M112 510q125-19 225-5t200 1q116-6 230-12"/>
+  <path d="M160 481l-68 10m650-4 58-12m-575 31 74-4m299-5 63 3"/>
+</g>
+<!-- bottom book -->
+<g stroke="#57202b" stroke-width="4" stroke-linejoin="round">
+  <path d="M126 392 615 364 770 401 270 438Z" fill="#92565a"/>
+  <path d="M126 392 270 438 270 506 126 459Z" fill="#f0e2cf"/>
+  <path d="M126 392 270 438 270 506 126 459Z" fill="url(#pages)" stroke="none"/>
+  <path d="M270 438 770 401 770 469 270 506Z" fill="#67202e"/>
+  <path d="M282 441 282 502 M298 439 298 501 M740 404 740 466 M752 403 752 465" fill="none" stroke="#d1aa84" stroke-width="2"/>
+  <path d="M134 403 259 444 M134 413 259 454 M134 423 259 464 M134 433 259 474 M134 443 259 484" fill="none" stroke="#a97960" stroke-width="1.5" opacity=".75"/>
+  <use href="#booklines" transform="translate(518 471) scale(1.05 1)"/>
+  <use href="#ornament" transform="translate(520 470) scale(1.2 .82)"/>
+</g>
+<!-- third book -->
+<g stroke="#57202b" stroke-width="4" stroke-linejoin="round">
+  <path d="M92 304 608 277 792 315 256 352Z" fill="#a36b66"/>
+  <path d="M92 304 256 352 256 425 92 376Z" fill="#f2e5d2"/>
+  <path d="M92 304 256 352 256 425 92 376Z" fill="url(#pages)" stroke="none"/>
+  <path d="M256 352 792 315 792 387 256 425Z" fill="#6d2431"/>
+  <path d="M270 354 270 423 M286 352 286 422 M758 317 758 385 M774 316 774 384" fill="none" stroke="#d1aa84" stroke-width="2"/>
+  <path d="M102 316 244 357 M101 327 244 368 M100 338 244 379 M99 349 244 390 M98 360 244 401" fill="none" stroke="#a97960" stroke-width="1.5" opacity=".75"/>
+  <use href="#booklines" transform="translate(535 389) scale(1.08 1)"/>
+  <use href="#ornament" transform="translate(535 389) scale(1.12 .78)"/>
+</g>
+<!-- second book -->
+<g stroke="#57202b" stroke-width="4" stroke-linejoin="round">
+  <path d="M145 220 650 193 800 229 292 264Z" fill="#a36c67"/>
+  <path d="M145 220 292 264 292 335 145 291Z" fill="#f2e5d2"/>
+  <path d="M145 220 292 264 292 335 145 291Z" fill="url(#pages)" stroke="none"/>
+  <path d="M292 264 800 229 800 299 292 335Z" fill="#722735"/>
+  <path d="M306 265 306 333 M322 263 322 332 M767 231 767 297 M783 230 783 296" fill="none" stroke="#d1aa84" stroke-width="2"/>
+  <path d="M155 232 280 270 M154 243 280 281 M153 254 280 292 M152 265 280 303 M151 276 280 314" fill="none" stroke="#a97960" stroke-width="1.5" opacity=".75"/>
+  <use href="#booklines" transform="translate(546 300) scale(1.05 1)"/>
+  <use href="#ornament" transform="translate(546 300) scale(1.16 .8)"/>
+</g>
+<!-- top book -->
+<g stroke="#57202b" stroke-width="4" stroke-linejoin="round">
+  <path d="M190 142 642 118 762 148 286 177Z" fill="#aa716a"/>
+  <path d="M190 142 286 177 286 244 190 210Z" fill="#f3e6d5"/>
+  <path d="M190 142 286 177 286 244 190 210Z" fill="url(#pages)" stroke="none"/>
+  <path d="M286 177 762 148 762 215 286 244Z" fill="#702532"/>
+  <path d="M300 178 300 242 M316 177 316 241 M730 150 730 213 M746 149 746 212" fill="none" stroke="#d1aa84" stroke-width="2"/>
+  <path d="M199 154 276 183 M198 165 276 194 M197 176 276 205 M196 187 276 216 M195 198 276 227" fill="none" stroke="#a97960" stroke-width="1.5" opacity=".75"/>
+  <use href="#booklines" transform="translate(523 208) scale(.9 .95)"/>
+  <use href="#ornament" transform="translate(523 208) scale(1.0 .72)"/>
+</g>
+</svg>
