@@ -15,7 +15,10 @@ function validPath(path) {
     path === "js/tbr-data.js" ||
     path === "js/favourites-data.js" ||
     path === "js/site-data.js" ||
-    /^reviews\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path);
+    path === "js/authors-data.js" ||
+    path === "authors.html" ||
+    /^reviews\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path) ||
+    /^authors\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path);
 }
 
 async function githubRequest(env, path, method = "GET", body) {
@@ -61,8 +64,10 @@ export async function onRequestPost({ request, env }) {
 
   const files = body?.files;
   const assets = body?.assets || [];
-  if (!Array.isArray(files) || files.length < 1 || files.length > 30 ||
-      !Array.isArray(assets) || assets.length > 30) {
+  const deletions = body?.deletions || [];
+  if (!Array.isArray(files) || files.length < 1 || files.length > 100 ||
+      !Array.isArray(assets) || assets.length > 30 ||
+      !Array.isArray(deletions) || deletions.length > 100) {
     return json({ error: "The publishing package has an invalid file list." }, 400);
   }
 
@@ -123,6 +128,19 @@ export async function onRequestPost({ request, env }) {
         mode: "100644",
         type: "blob",
         sha: asset.sha
+      });
+    }
+
+    for (const path of deletions) {
+      if (typeof path !== "string" ||
+          !/^authors\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path) ||
+          seen.has(path)) {
+        return json({ error: "An author page deletion was not allowed." }, 400);
+      }
+      seen.add(path);
+      treeEntries.push({
+        path: ROOT + path,
+        sha: null
       });
     }
 
