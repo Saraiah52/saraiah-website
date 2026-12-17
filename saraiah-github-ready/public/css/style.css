@@ -94,7 +94,7 @@ img{height:auto}
 .nightstand{background:#eee2d2;border-block:1px solid rgba(107,31,46,.22)}
 .nightstand-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
 .nightstand-art{max-width:430px;margin:auto}
-.nightstand-art img{width:100%;mix-blend-mode:multiply}
+.nightstand-art img{width:100%;display:block;filter:url(#remove-book-stack-background)}
 .nightstand-copy h2{margin-bottom:1rem}
 .nightstand-title{font:italic 1.5rem var(--serif);color:var(--burg);margin:.5rem 0}
 .muted{color:var(--brown)}
