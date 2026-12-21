@@ -115,6 +115,26 @@ async function uploadCoverForPublish(value,cache,assets){
   }
   return path;
 }
+function sitemapXml(reviews,authors){
+  const fixed=[
+    'https://saraiah.com/',
+    'https://saraiah.com/reviews.html',
+    'https://saraiah.com/authors.html',
+    'https://saraiah.com/faves.html',
+    'https://saraiah.com/tbr.html',
+    'https://saraiah.com/quiz.html',
+    'https://saraiah.com/about.html',
+    'https://saraiah.com/contact.html'
+  ];
+  const reviewUrls=(Array.isArray(reviews)?reviews:[]).map(book=>'https://saraiah.com/reviews/'+book.slug+'.html');
+  const authorUrls=(Array.isArray(authors)?authors:[]).map(author=>'https://saraiah.com/authors/'+author.slug+'.html');
+  const urls=[...new Set([...fixed,...reviewUrls,...authorUrls])].sort();
+  return '<?xml version="1.0" encoding="UTF-8"?>\n'+
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+    urls.map(url=>'  <url><loc>'+url.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</loc></url>').join('\n')+
+    '\n</urlset>\n';
+}
+
 function reviewPageHtml(r,allReviews,authorProfiles){
   const title=esc(r.title),author=esc(r.author),slug=esc(r.slug),genres=(r.genres||[]).join(', '),character=esc(r.favouriteCharacter||''),characterNote=esc(r.favouriteCharacterNote||'');
   const profiles=Array.isArray(authorProfiles)?authorProfiles:[];
@@ -183,6 +203,7 @@ async function publishToGitHub(){
     files.push({path:'authors.html',content:authorDirectoryHtml(snapshot.authors,snapshot.reviews)});
     for(const author of snapshot.authors||[])files.push({path:'authors/'+author.slug+'.html',content:authorPageHtml(author,snapshot.reviews)});
     const deletions=(snapshot.deletedAuthorSlugs||[]).filter(slug=>!authorSlugs.has(slug)).map(slug=>'authors/'+slug+'.html');
+    files.push({path:'sitemap.xml',content:sitemapXml(snapshot.reviews,snapshot.authors)});
     status.textContent='Saving your books, author profiles and website updates to GitHub…';
     const response=await fetch('/api/cms-publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({files,assets,deletions}),credentials:'same-origin'});
     const result=await response.json().catch(()=>({}));
