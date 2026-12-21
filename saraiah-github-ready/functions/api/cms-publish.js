@@ -17,6 +17,7 @@ function validPath(path) {
     path === "js/site-data.js" ||
     path === "js/authors-data.js" ||
     path === "authors.html" ||
+    path === "sitemap.xml" ||
     /^reviews\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path) ||
     /^authors\/[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(path);
 }
