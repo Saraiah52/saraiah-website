@@ -324,7 +324,7 @@ img{height:auto}
   grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));
   gap:1.2rem;
   max-width:1000px;
-  margin:0 auto;
+  margin:0 auto 6rem;
 }
 .author-card{
   padding:1.5rem;
