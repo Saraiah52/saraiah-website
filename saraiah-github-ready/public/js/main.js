@@ -63,26 +63,3 @@ if (typeof SITE_INFO !== "undefined") {
   if (thought && SITE_INFO.favouriteThought) thought.textContent = SITE_INFO.favouriteThought;
   if (thoughtBy && SITE_INFO.favouriteThoughtBy) thoughtBy.textContent = "— " + SITE_INFO.favouriteThoughtBy;
 }
-
-
-// Search and filter the author directory without leaving the page.
-const authorsGrid = document.getElementById("authors-grid");
-if (authorsGrid) {
-  const search = document.getElementById("author-search");
-  const cards = [...authorsGrid.querySelectorAll("[data-author-card]")];
-  const count = document.getElementById("authors-result-count");
-  const empty = document.getElementById("authors-empty");
-  const updateAuthors = () => {
-    const query = (search?.value || "").trim().toLocaleLowerCase();
-    let visible = 0;
-    cards.forEach(card => {
-      const matches = (card.dataset.authorName || "").toLocaleLowerCase().includes(query);
-      card.hidden = !matches;
-      if (matches) visible++;
-    });
-    if (count) count.textContent = "Showing " + visible + (visible === 1 ? " author" : " authors");
-    if (empty) empty.hidden = visible > 0;
-  };
-  search?.addEventListener("input", updateAuthors);
-  updateAuthors();
-}
