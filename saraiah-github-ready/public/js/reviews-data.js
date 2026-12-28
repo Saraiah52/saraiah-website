@@ -9,7 +9,8 @@ const REVIEWS = [
       "Young Adult",
       "Fantasy",
       "Dark Fantasy",
-      "Paranormal"
+      "Paranormal",
+      "Mystery"
     ],
     "series": "Miss Peregrine's Peculiar Children",
     "bookNumber": "1",
