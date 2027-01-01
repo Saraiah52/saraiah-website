@@ -19,5 +19,10 @@ const AUTHORS = [
     "name": "Ransom Riggs",
     "slug": "ransom-riggs",
     "bio": ""
+  },
+  {
+    "name": "Marit Weisenberg",
+    "slug": "marit-weisenberg",
+    "bio": ""
   }
 ];

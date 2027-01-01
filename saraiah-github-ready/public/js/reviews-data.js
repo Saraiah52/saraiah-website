@@ -1,6 +1,25 @@
 /* Exported from saraiah. website editor */
 const REVIEWS = [
   {
+    "slug": "this-golden-state",
+    "title": "This Golden State",
+    "author": "Marit Weisenberg",
+    "rating": 4.75,
+    "genres": [
+      "Young Adult",
+      "Mystery",
+      "Thriller",
+      "Romance"
+    ],
+    "series": "",
+    "bookNumber": "",
+    "cover": "assets/covers/uploads/fae00c5f1b517c568f9c1d09e5da2fca7e3cb4a380c2eba2f72d577d6d97d922.jpg",
+    "excerpt": "A thrilling, emotional mystery filled with secrets, lies and unexpected revelations. A gripping story exploring trust, family and identity",
+    "body": "Almost 18 years of being on the run. Lies and secrets. Who do you trust, when you can’t trust anyone? This Golden State is a well paced, emotional and captivating book. It has tension, emotional moments, thrill and an overall perfect atmosphere. I would give this book a 4.75 stars out of 5.\n\nThe Winslow family has 5 rules that must be followed at all times: No one can know your real name, Don't stay in one place too long, If you sense anything is wrong, go immediately to the meeting spot, Keeping the family together is everything and Don't ask who your parents really are. After yet another move, Poppy is getting tired of the protective and restraint filled lifestyle she’s lived her whole life. She does a DNA test and the results shock her, and lead her to investigate more. Soon she has to question who she can trust, and who she can’t. \n\nI found myself really enjoying this book due to the fast paced action in between the slow pauses. It was written with thought and every scene counted towards the ultimate plot. While maintaining the ‘No one can be trusted’ feeling for a lot of the book, there are moments where it’s softer, and that is really well balanced. I like the way Weisenberg kept you thinking about every character and what the issue was throughout the whole book.\n\nThis Golden State was an enjoyable and worthwhile read. It makes you think and question everything, while also has many emotional parts. Ultimately, I would highly recommend This Golden State.",
+    "favouriteCharacter": "",
+    "favouriteCharacterNote": ""
+  },
+  {
     "slug": "miss-peregrine-s-home-for-peculiar-children",
     "title": "Miss Peregrine's Home For Peculiar Children",
     "author": "Ransom Riggs",
